@@ -304,12 +304,14 @@ $\theta$ --- всевозможные замкнутые термы, испол�
 \begin{lmm}Если $M$ непротиворечиво, то каждое множество из $M_k$ --- непротиворечиво\end{lmm}
 \begin{proof}Доказательство по индукции, база очевидна ($M_0 = M$). \pause
 Переход: \begin{itemize}
-\item пусть $M_k$ непротиворечиво, но $M_{k+1}$ --- противоречиво: $M_k, M_{k+1}\setminus M_k \vdash A\with\neg A$. \pause
+\item Пусть $M_k$ непротиворечиво, а $M_{k+1}$ противоречиво. Возьмём замкнутую формулу $A$ языка $M_k$.
+Тогда $M_k, M_{k+1}\setminus M_k \vdash A\with\neg A$. \pause
 \item Тогда (т.к. доказательство конечной длины):
 $M_k, \gamma_1, \gamma_2, \dots,\gamma_n\vdash A\with\neg A$
 , где $\gamma_i \in M_{k+1}\setminus M_k$. \pause
 \item По теореме о дедукции: $M_k\vdash \gamma_1\to\gamma_2\to\dots\to\gamma_n\to A\with\neg A$. \pause
-\item Научимся выкидывать первую посылку: $M_k\vdash \gamma_2\to\dots\to\gamma_n\to A\with\neg A$. \pause
+\item Устраним первую посылку: $M_k\vdash \gamma_2\to\dots\to\gamma_n\to A\with\neg A$.
+Если в $\gamma_1$ использован свежий свидетель, он отсутствует в остальных посылках и в $A$. \pause
 \item И по индукции придём к противоречию: $M_k \vdash A\with\neg A$.
 \end{itemize}
 
@@ -318,7 +320,9 @@ $M_k, \gamma_1, \gamma_2, \dots,\gamma_n\vdash A\with\neg A$
 
 \begin{frame}{Устранение посылки}
 \begin{lmm}
-Если $M_k\vdash\gamma\to W$ и $\gamma\in M_{k+1}\setminus M_k$, то $M_k\vdash W$.
+Пусть $M_k\vdash\gamma\to W$ и $\gamma\in M_{k+1}\setminus M_k$.
+Если $\gamma$ получена подстановкой свежей константы в формулу под $\exists$, эта константа не должна входить в $W$.
+Тогда $M_k\vdash W$.
 \end{lmm}
 \begin{proof}
 Покажем, как дополнить доказательство до $M_k\vdash W$, в зависимости от происхождения $\gamma$:
@@ -344,8 +348,7 @@ $W$ & (M.P.)
 
 
 \item Перестроим доказательство $M_k\vdash \gamma\to W$:
-заменим во всём доказательстве $d^{k+1}_i$ на $y$.
-Коллизий нет: под квантором $d^{k+1}_i$ не стоит, переменной не является. \pause
+заменим $d^{k+1}_i$ на переменную $y$, которой нет в доказательстве и в $\varphi$. \pause
 \item Получим доказательство $M_k\vdash \gamma[d^{k+1}_i := y]\to W$ и дополним его:
 
 \begin{tabular}{ll}
@@ -353,7 +356,7 @@ $\varphi[x := y]\to W$ & $\varphi[x := d^{k+1}_i][d^{k+1}_i := y]$\\\pause
 $(\exists y.\varphi[x:=y])\to W$ & $y$ не входит в $W$ \\\pause
 $(\exists x.\varphi)\to(\exists y.\varphi[x:=y])$ & доказуемо (упражнение)\\\pause
  \dots \\
-$(\exists x.\varphi)\to W$ & доказуемо как $(\alpha\to\beta)\to(\beta\to\gamma)\vdash\alpha\to\gamma$ \\\pause
+$(\exists x.\varphi)\to W$ & следует из двух предыдущих импликаций \\\pause
 $\exists x.\varphi$ & гипотеза\\\pause
 $W$
 \end{tabular}
