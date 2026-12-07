@@ -436,13 +436,14 @@ $(\Leftarrow)$ возьмём $\psi(x) := \forall t.t\le x\rightarrow\varphi(t)$
 \end{frame}
 
 \begin{frame}{Наследственные подмножества}
-\begin{dfn} Назовём вполне упорядоченное отношением $(\in)$ множество $S$ наследственным подмножеством $A$, если 
+\begin{dfn} Подмножество $S$ ординала $A$ назовём наследственным, если
 $\forall x.x \in A \rightarrow (\forall t.t \in x \rightarrow t \in S) \rightarrow x \in S$.
 \end{dfn}
-\begin{thm}Единственным наследственным подмножеством вполне упорядоченного множества является оно само.\end{thm}
+\begin{thm}Единственное наследственное подмножество ординала $A$ --- сам $A$.\end{thm}
 \begin{proof}Пусть $B \subseteq A$ --- наследственное и $B \ne A$.
-Тогда существует $a = \min (A \setminus B)$. Тогда $(\forall t.t \in a \rightarrow t \in B) \rightarrow a \in B$ по наследственности $B$,
-и выполнено $\forall t.t \in a \rightarrow t \in B$ (по минимальности $a$). Значит, $a \in B$.
+Тогда существует $a = \min (A \setminus B)$. Тогда $(\forall t.t \in a \rightarrow t \in B) \rightarrow a \in B$ по наследственности $B$.
+Если $t \in a$, то $t \in A$ по транзитивности $A$, а по минимальности $a$ получаем $t \in B$.
+Значит, $a \in B$ --- противоречие.
 \end{proof}
 \end{frame}
 
