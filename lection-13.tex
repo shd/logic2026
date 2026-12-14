@@ -163,8 +163,8 @@ $a \in X\setminus R$. Тогда положив $M = \langle R\cup\{a\}, (\sqsub
 \begin{frame}{Теорема Цермело $\Rightarrow$ существование обратной $\Rightarrow$ аксиома выбора}
 \begin{thm}Теорема Цермело $\Rightarrow$ у сюръективных функций существует частичная обратная.\end{thm}
 \begin{proof}
-Рассмотрим сюръективную $f: A \rightarrow B$. Рассмотрим семейство $R_b = \{ a \in A\ |\ f(a) = b \}$.
-Построим полный порядок на каждом из $R_b$. Тогда $f^{-1}(b) = \min R_b$.
+Рассмотрим сюръективную $f: A \rightarrow B$ и семейство $R_b = \{ a \in A\ |\ f(a) = b \}$.
+Построим полный порядок на всём множестве $A$. Тогда каждое $R_b \subseteq A$ непусто и имеет наименьший элемент в этом порядке; положим $f^{-1}(b) = \min R_b$.
 \end{proof}
 \begin{thm}Существует частичная обратная у сюръективных функций $\Rightarrow$ существует трансверсаль у семейства непустых дизъюнктных множеств.\end{thm}
 \begin{proof}
@@ -430,8 +430,8 @@ $$L_a = \left\{\begin{array}{ll}
 
 \begin{thm}Принципы математической индукции эквивалентны\end{thm}
 \begin{proof}
-$(\Rightarrow)$ взяв $\varphi := \psi$, имеем выполненность $\varphi(x)\rightarrow\varphi(x')$, значит, $\forall x.\psi(x)$. \pause\\
-$(\Leftarrow)$ возьмём $\psi(x) := \forall t.t\le x\rightarrow\varphi(t)$.
+$(\Rightarrow)$ возьмём $\varphi(x) := \forall t.t\le x\rightarrow\psi(t)$ и применим обычную индукцию к $\varphi$; тогда $\forall x.\varphi(x)$, откуда $\forall x.\psi(x)$. \pause\\
+$(\Leftarrow)$ взяв $\psi := \varphi$, из $\varphi(x)\rightarrow\varphi(x')$ имеем $(\forall t.t\le x\rightarrow\psi(t))\rightarrow\psi(x')$, значит, $\forall x.\varphi(x)$.
 \end{proof}
 \end{frame}
 
