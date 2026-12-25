@@ -340,21 +340,39 @@ $$\text{proof}(f,x_1,x_2,\dots,x_n,y,p) = \left\{\begin{array}{ll}
 \end{frame}
 
 \begin{frame}{Перебор доказательств}
+\begin{dfn}
+Если существует единственный $y$ такой, что $\vdash\phi(\overline{x_1},\overline{x_2},\dots,\overline{x_n},\overline{y})$, то:
+$$\text{result}(\ulcorner\phi\urcorner,x_1,x_2,\dots,x_n) = y$$
+\end{dfn}\pause
+\begin{thm} 
+Функция $proofen\_result$ рекурсивна 
+\vspace{-0.1cm}\pause
 \begin{lmm}Следующие функции рекурсивны:
 \begin{enumerate}
 \item Функции $\text{plog}_k(n) = \max\{p: n \divisible k^p\}$, $\text{fst}(x) = \text{plog}_2(x)$ и $\text{snd}(x) = \text{plog}_3(x)$.\pause
 \item Числовые литералы: $\overline{k}: \mathbb{N}_0 \rightarrow \mathbb{N}_0$, $\overline{k}(x) = k$.\pause
 \end{enumerate}
 \end{lmm}
-\begin{thm}Если $f: \mathbb{N}^n_0\rightarrow\mathbb{N}_0$, и $f$ представима в Ф.А. формулой $\varphi$, то $f$ --- рекурсивна.
 \end{thm}\pause
+\end{frame}
+
+\begin{frame}{Перебор доказательств}
 \begin{proof}
 Пусть заданы $x_1,x_2,\dots,x_n$. Ищем $\langle y, p\rangle$, 
 что $\text{proof}(\ulcorner\varphi\urcorner,x_1,x_2,\dots,x_n,y,p)=1$, \pause
-напомним: $y = f(x_1,x_2,\dots,x_n)$, $p = \ulcorner\Pi\urcorner$,
+напомним: $p = \ulcorner\Pi\urcorner$,
 $\Pi$ --- доказательство $\varphi(\overline{x_1},\overline{x_2},\dots,\overline{x_n},\overline{y})$. \pause
-$$f = S \langle \text{fst}, M\langle S \langle \text{proof}, \overline{\ulcorner\varphi\urcorner}, U^1_{n+1}, U^2_{n+1}, \dots, U^n_{n+1}, 
+$$result = S \langle \text{fst}, M\langle S \langle \text{proof}, \overline{\ulcorner\varphi\urcorner}, U^1_{n+1}, U^2_{n+1}, \dots, U^n_{n+1}, 
   S \langle \text{fst},U^{n+1}_{n+1}\rangle, S\langle \text{snd}, U^{n+1}_{n+1}\rangle \rangle \rangle \rangle$$
+\end{proof}
+\end{frame}
+
+\begin{frame}{Рекурсивность представимых функций в Ф.А.}
+\begin{thm}Если Ф.А. непротиворечива и $f: \mathbb{N}^n_0\rightarrow\mathbb{N}_0$, и $f$ представима в Ф.А. формулой $\varphi$, то $f$ --- рекурсивна.
+\end{thm}\pause
+\begin{proof}
+$f$ представима в ФА формулой $\varphi$. Тогда, если ФА непротиворечиво, то:
+$$f(a_1,\dots,a_n) = u \iff \vdash \varphi(\overline{a_1},\dots,\overline{a_n},\overline{u}) \iff result(\ulcorner\varphi\urcorner, a_1,\dots,a_n) = u$$
 \end{proof}
 \end{frame}
 
