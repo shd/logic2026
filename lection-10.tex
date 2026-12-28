@@ -282,12 +282,12 @@ a \cdot b' = a \cdot b + a
 \begin{dfn}Теория первого порядка, использующая нелогические функциональные символы $0$, $1$, $(+)$, нелогический
 предикатный символ $(=)$ и следующие нелогические аксиомы, называется арифметикой Пресбургера.
 
-$$\begin{array}{l}
-\neg (0 = x + 1) \\
-x + 1 = y + 1 \rightarrow x = y\\
-x + 0 = x \\
-x + (y + 1) = (x + y) + 1\\
-(\varphi(0) \with \forall x.\varphi(x) \rightarrow \varphi(x+1)) \rightarrow \forall y.\varphi(y)
+$$\begin{array}{ll}
+x = x & x = y \rightarrow y = x \\
+x = y \rightarrow y = z \rightarrow x = z & x = y \rightarrow x + z = y + z \with z + x = z + y \\
+\neg (0 = x + 1) & x + 1 = y + 1 \rightarrow x = y \\
+x + 0 = x & x + (y + 1) = (x + y) + 1 \\
+\multicolumn{2}{l}{(\varphi(0) \with \forall x.\varphi(x) \rightarrow \varphi(x+1)) \rightarrow \forall y.\varphi(y)}
 \end{array}$$\end{dfn}
 
 \begin{thm}Арифметика Пресбургера разрешима и синтаксически и семантически полна.\end{thm}
