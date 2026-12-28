@@ -444,36 +444,26 @@ $D' = \cup D_i$.
 \end{frame}
 
 \begin{frame}{Пополнение $D$}
-Фиксируем некоторый $D_k$. Напомним, $T$ --- множество всех формул теории. Рассмотрим $\varphi \in T$.\pause
+Фиксируем $D_k$. Положим $D_{k+1} = D_k$, добавим в $D_{k+1}$ все $\llbracket\theta(d_1,\dots,d_m)\rrbracket$ для термов $\theta$ языка и $d_i \in D_k$.\pause
+
+Для каждой $\varphi \in T$, каждой её свободной переменной $y$ и каждого набора параметров $\langle x_1, \dots, x_n \rangle \in D_k^n$:\pause
 \begin{enumerate}
-\item $\varphi$ не имеет свободных переменных --- пропустим. \pause
-\item $\varphi$ имеет хотя бы одну свободную переменную $y$. \pause
-\begin{enumerate}
-\item $\varphi (y, x_1, \dots, x_n)$ при $y,x_i \in D_k$ бывает истинным и ложным --- ничего не меняем \pause
-\item $\varphi (y, x_1, \dots, x_n)$ при $y \in D$ и $x_i \in D_k$ либо всегда истинен, либо всегда ложен --- ничего не меняем \pause
-\item $\varphi (y, x_1, \dots, x_n)$ при $y,x_i \in D_k$ тождественно истинен или ложен, но при 
-$y' \in D \setminus D_k$ отличается --- добавим $y'$ к $D_{k+1}$. \pause
-Вместе добавим всевозможные $\llbracket\theta(y')\rrbracket$.
-\end{enumerate}
+\item $\varphi (y, x_1, \dots, x_n)$ при $y \in D_k$ бывает и истинным, и ложным --- ничего не меняем. \pause
+\item $\varphi (y, x_1, \dots, x_n)$ при $y \in D$ всегда истинно или всегда ложно --- ничего не меняем. \pause
+\item $\varphi (y, x_1, \dots, x_n)$ при $y \in D_k$ принимает одно значение, но при некотором
+$y' \in D \setminus D_k$ --- другое: добавим $y'$ к $D_{k+1}$.
 \end{enumerate}\pause
 
 \end{frame}
 
 \begin{frame}{Оценка мощности $D'$}
-
+Обозначим $\kappa = \max(|T|, \aleph_0)$. Индукцией по $k$ покажем, что $|D_k| \le \kappa$:
 \begin{enumerate}
-\item Всего добавили не больше $|T| \cdot |T|$ (для каждой формулы $\varphi$, возможно, будет добавлен $y$ --- 
-и всевозможные выражения $\theta(y)$, допустимые в языке), и $|D_0| \le |T| \le |T|\cdot|T|$,
-отсюда $|D_k| \le |T| \cdot |T|$.
-\item $|D'| = |\bigcup D_i| \le |T| \cdot |T| \cdot \aleph_0$.
-\item Тогда $|T| \cdot |T| \cdot \aleph_0 = \max(|T|,\aleph_0)$. Разберём случаи:
-
-\begin{enumerate}
-\item Если $|T| < \aleph_0$, тогда $(|T| \cdot |T|) \cdot \aleph_0 = \aleph_0$
-\item Если $|T| \ge \aleph_0$, тогда $(|T| \cdot |T|) \cdot \aleph_0 = |T| \cdot \aleph_0 = |T|$.
-
-\end{enumerate}
-\item Итого, $|D'| \le \max(|T|,\aleph_0)$.
+\item База: $|D_0| \le |T| \le \kappa$.
+\item Переход: пусть $|D_k| \le \kappa$. Число конечных кортежей из $D_k$ не больше $\aleph_0 \cdot \kappa = \kappa$.
+\item Термов в языке не больше $|T| \le \kappa$, поэтому значений термов $\llbracket\theta(d_1,\dots,d_m)\rrbracket$ не больше $\kappa \cdot \kappa = \kappa$.
+\item Пар (формула с выделенной свободной переменной, кортеж параметров из $D_k$) не больше $|T| \cdot \aleph_0 \cdot \kappa = \kappa$, для каждой добавляется не более одного $y'$. Отсюда $|D_{k+1}| \le |D_k| + \kappa + \kappa = \kappa$.
+\item Итого, $|D'| = \left|\bigcup_{k=0}^\infty D_k\right| \le \aleph_0 \cdot \kappa = \max(|T|, \aleph_0)$.
 \end{enumerate}
 
 \end{frame}
