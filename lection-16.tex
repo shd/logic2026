@@ -1,0 +1,228 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{cancel}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+\usepackage{cmll}
+\usepackage{graphicx}
+\usepackage{amsthm}
+\usepackage{tikz}
+\usepackage{multicol}
+\usetikzlibrary{patterns}
+\usepackage{chronosys}
+\usepackage{proof}
+\usepackage{multirow}
+\setbeamertemplate{navigation symbols}{}
+%\usetheme{Warsaw}
+
+\newtheorem{thm}{Теорема}[section]
+\newtheorem{dfn}{Определение}[section]
+\newtheorem{lmm}{Лемма}[section]
+\newtheorem{exm}{Пример}[section]
+\newtheorem{snote}{Пояснение}[section]
+
+\newcommand{\divisible}%
+{\mathrel{\lower.2ex%
+\vbox{\baselineskip=0.7ex\lineskiplimit=0pt%
+\kern6pt \hbox{.}\hbox{.}\hbox{.}}%
+}}
+
+\begin{document}
+
+\newcommand\doubleplus{+\kern-1.3ex+\kern0.8ex}
+\newcommand\mdoubleplus{\ensuremath{\mathbin{+\mkern-10mu+}}}
+
+\begin{frame}{}
+\begin{center}\LARGE Теория категорий \end{center}
+\end{frame}
+
+\begin{frame}{Альтернативный язык оснований математики}
+\begin{itemize}
+\item Евклидова геометрия (5 постулатов). Не очень удобно для алгебры, матана...
+\item Теория множеств. Не слишком ли определение множества жёсткое, не дающее
+      более широких обобщений?
+\item Теория категорий.
+\end{itemize}
+
+\begin{exm}Три формулы:
+\begin{itemize}
+\item $a^{b\cdot c} = (a^b)^c$
+\item $((B \with C) \rightarrow A) \leftrightarrow (C \rightarrow (B \rightarrow A))$
+\item $A^{B \times C} = (A^B)^C$
+\end{itemize}
+Они выглядят одинаково, хотя взяты из разных областей математики. Нельзя ли дать общее 
+определение и найти общие свойства?
+\end{exm}
+\end{frame}
+
+\begin{frame}{Определение}
+Важно: теория категорий --- <<теория абстрактной чепухи>>.
+\begin{dfn}Категория $\mathcal{C}$:
+
+\begin{itemize}
+\item объекты $Ob_\mathcal{C}$
+\item морфизмы $f: A\rightarrow B$; иначе, $f \in Hom(A,B)$. 
+\item Для любых $f: A \rightarrow B$, $g: B \rightarrow C$ определён $g \circ f: A \rightarrow C$.
+\item Для любого $A$ задан тождественный морфизм $id_A: A \rightarrow A$.
+\end{itemize}
+
+Также выполнены аксиомы:
+\begin{itemize}
+\item Имеет место ассоциативность композиции: $f \circ (g \circ h) = (f \circ g) \circ h$.
+\item Аксиома тождественного морфизма: $f \circ id_A = id_B \circ f = f$.
+\end{itemize}
+\end{dfn}
+
+Малая категория --- категория, в которой объекты и морфизмы образуют множества.
+\end{frame}
+
+\begin{frame}{Пример: отношение порядка как категория}
+\end{frame}
+
+\begin{frame}{Пример: множество, векторное пространство}
+\end{frame}
+
+\begin{frame}[fragile]{Категория \textbf{Hask}}
+\begin{itemize}
+\item Объекты --- типы данных.
+\item Морфизмы --- функции между типами.
+\item Композиция морфизмов ассоциативна (как функции).
+\item \verb!id :: A -> A; id x = x! --- постоянный морфизм $id_A$
+\end{itemize}
+
+Категория не в точности соответствует языку Хаскель ($\bot$, ленивые вычисления).
+\end{frame}
+
+\begin{frame}{Инъективность и сюръекивность на категорном языке}
+Мономорфизм $m: A \rightarrow B$ --- морфизм, допускающий левое сокращение: $m \circ f = m \circ g$ 
+влечёт $f = g$ --- инъективность.
+
+Эпиморфизм $m: A \rightarrow B$ --- морфизм, допускающий правое сокращение: $f \circ m = g \circ m$
+влечёт $f = g$ --- сюръективность.
+
+Изоморфизм $m: A \rightarrow B$ --- существует $m^{-1}$, что $m \circ m^{-1} = id_B$ и $m^{-1} \circ m = id_A$
+
+Изоморфизм не всегда биморфизм (мономорфизм + эпиморфизм).
+\end{frame}
+
+\begin{frame}{Инициальный и терминальный объекты}
+\end{frame}
+
+\begin{frame}{Произведения}
+\end{frame}
+
+\begin{frame}{Ко-произведения (суммы)}
+\end{frame}
+
+\begin{frame}{Функторы}
+\begin{dfn}Функтор $F: \mathcal{C}\rightarrow\mathcal{D}$ (ковариантный) --- отображение категорий,
+сохраняющее структуру:
+\begin{itemize}
+\item $F: \text{Ob}(\mathcal{C})\rightarrow\text{Ob}(\mathcal{D})$;
+\item если $f: A\rightarrow B$, то $F(f): F(A)\rightarrow F(B)$;
+\item $F(id_A) = \text{id}_{F(A)}$;
+\item $F(g)\circ F(f) = F(g \circ f)$.
+\end{itemize}
+
+Контравариантный функтор меняет направление стрелок;
+если $f: A\rightarrow B$, то $F(f): F(B)\rightarrow F(A)$.
+\end{dfn}
+\end{frame}
+
+\begin{frame}[fragile]{Примеры функторов}
+\begin{itemize}
+\item Забывающий функтор: $Grp \rightarrow Set$\pause
+\item Взятие дифференциала функции в $\mathbb{R}$\pause
+\item Построение списка по типу: $[]: A \rightarrow [A]$.
+
+\begin{itemize}
+\item Заметим, что если $f: A \rightarrow B$, то $map\ f: [A] \rightarrow [B]$.
+\item Для класса типов \verb!Functor! определена функция $fmap$,
+и список --- инстанс \verb!Functor!, причём $fmap = map$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Экспоненцирование}
+Рассмотрим категорию с произведениями. Экспоненциал $Y$ и $Z$ --- объект $Z^Y$ и морфизм
+$eval: Z^Y \times Y \rightarrow Z$, что для любого объекта $X$ и морфизма $g: X \times Y \rightarrow Z$
+сущестует единственный $\lambda g$, что
+
+\begin{center}\includegraphics[scale=0.5]{pics/lection-16-exponential}\end{center}
+\end{frame}
+
+\begin{frame}{Декартово-замкнутые категории}
+\begin{dfn}
+Декартово-замкнутая категория -- категория с произведениями, в которой экспоненциал определён
+для любых двух элементов.
+\end{dfn}
+
+\begin{exm}
+Примеры декартово-замкнутых категорий: $Set$, $Hask$.
+\end{exm}
+
+\end{frame}
+
+\begin{frame}{Что не является декартово-замкнутой категорией}
+\begin{lmm}
+$Vect_K$ не является декартово-замкнутой категорией
+\end{lmm}
+\begin{proof}
+Рассмотрим два одномерных $Vect_K$: $Y=Z=K$. Пусть существует $K^K$.
+Рассмотрим $X = {0}$. Тогда ${0} \times Y$ -- это $\langle 0, y \rangle$ с правильно определёнными
+операциями (декартово произведение, прямая сумма).
+
+Осталось определить $g$. 
+В общем случае, $g: {0} \times Y \rightarrow Z$ --- это только $g(0,t) = \alpha \cdot t$ для некоторого $\alpha \in K$.
+Рассмотрим $\alpha_1 = 1$. Тогда $g_1(0,t) = t$, а также $\alpha_2 = 0$. Тогда $g_2(0,t) = 0$.
+
+Однако, $\lambda g_1: X \rightarrow Z^Y$ --- это $\lambda g_1(0) = 0$, а также 
+$\lambda g_2: X \rightarrow Z^Y$ --- это тоже $\lambda g_2(0) = 0$.
+
+В итоге (из анализа коммутативной диаграммы) получаем 
+$0=g_1(0,1)=\mathrm{eval}(\lambda g_1(0),1) = \mathrm{eval}(\lambda g_2(0),1) = g_2(0,1)=1$
+\end{proof}
+\end{frame}
+
+\begin{frame}{Декартов квадрат --- пуллбэк}
+Для пары морфизмов $f:X\rightarrow Z$ и $g:Y\rightarrow Z$ в категории $\mathcal{C}$ 
+пуллбэк $X$ и $Y$ над $Z$ — это объект $P$ вместе с морфизмами:
+
+\begin{center}\includegraphics[scale=0.5]{pics/lection-16-pullback}\end{center}
+
+\end{frame}
+
+\begin{frame}{Топос}
+
+Топос --- категория, в которой существует классификатор подобъектов $\Omega$ 
+и мономорфизм из терминального объекта $T: 1\rightarrow \Omega$,
+что для любого мономорфизма $m: A\rightarrow B$ существует единственный 
+морфизм $\chi: B\rightarrow \Omega$, что имеет место пуллбэк:
+
+\begin{center}\includegraphics[scale=0.5]{pics/lection-16-topos}\end{center}
+
+\begin{exm}
+В категории Set можем взять $\Omega = \{0,1\}$, $T(1) = 1$, тогда $\chi_m(x)$ 
+скажет, верно ли $x \in A$ для конкретного $x \in B$.
+
+Почему пуллбэк: прообраз единицы $\{x \in B\ |\ \chi(x)=1 \}$ восстанавливает исходное подмножество $A$.
+\end{exm}
+\end{frame}
+
+\begin{frame}{Категорный анализ логики (Ламбек, Скотт)}
+\begin{tabular}{ll}
+Теоркат & Матлогика \\\hline
+Объекты & Формулы логики\\
+Морфизмы & Деревья вывода, доказательства\\
+ & факторизованные по устранению сечений\\
+$id_A$ & Аксиома ($\infer{A\vdash A}{}$)\\
+Композиция $f \circ g$ & Правило сечения\\
+Декартовая замкнутость & Гарантирует ИИВ
+\end{tabular}
+\vspace{1cm}
+
+Топосы --- интуиционистская теория типов.
+\end{frame}
+
+\end{document}
